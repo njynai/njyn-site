@@ -1,0 +1,23 @@
+---
+import Mark from "./Mark.astro";
+interface Props { division: "inc" | "ai" | "studio" }
+const { division } = Astro.props;
+const DESC = { inc: "INC.", ai: "AI", studio: "STUDIO" }[division];
+const CHASSIS = { inc: "#F2EEE6", ai: "#D4AF6A", studio: "#FF4A26" }[division];
+const SPARK = { inc: "#FF4A26", ai: "#D4AF6A", studio: "#FF4A26" }[division];
+const DESC_COLOR = { inc: "#8A8F9C", ai: "#D4AF6A", studio: "#FF4A26" }[division];
+---
+<div id="boot" aria-hidden="true" style={`--chassis:${CHASSIS};--spark:${SPARK};--desc:${DESC_COLOR}`}>
+  <span class="veil"></span>
+  <div class="stage">
+    <div class="markbox">
+      <span class="spark"></span><span class="horizon"></span>
+      <svg class="wave" viewBox="-110 -125 220 250"><polygon points="0,-100 86.6,-50 86.6,50 0,100 -86.6,50 -86.6,-50" /></svg>
+      <Mark decorative />
+      <span class="clip"><span class="glint"></span></span>
+    </div>
+    <div class="word"><span>N</span><span>J</span><span>Y</span><span>N</span></div>
+    <div class="desc">{DESC}</div>
+  </div>
+  <span class="flash"></span>
+</div>

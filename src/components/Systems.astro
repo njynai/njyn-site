@@ -1,0 +1,54 @@
+---
+import Mark from "./Mark.astro";
+interface Props { id?: string }
+const { id = "systems" } = Astro.props;
+const GLYPH: Record<string, string> = {
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/>',
+  rows: '<path d="M4 7h16M4 12h11M4 17h14"/>',
+  grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.4"/>',
+  list: '<circle cx="6" cy="7" r="1.5"/><path d="M10 7h10"/><circle cx="6" cy="12" r="1.5"/><path d="M10 12h10"/><circle cx="6" cy="17" r="1.5"/><path d="M10 17h7"/>',
+  bars: '<path d="M5 20v-6M10 20V9M15 20v-8M20 20V4"/>',
+  wave: '<path d="M3 12h1.5M7 8v8M11 4.5v15M15 9v6M19 11v2"/>',
+};
+const SYS = [
+  { a: "Operations", n: "Staff time clock and leave system", d: "Clock-ins, timesheets, PTO, sick and lieu balances, and scheduling in one in-house app.", g: "clock" },
+  { a: "Finance", n: "Payroll timesheet generator", d: "Recurring payroll timesheets produced in the approved format, ready to send, instead of rebuilt by hand.", g: "rows" },
+  { a: "Surgical", n: "Facility charge calculator", d: "OR time, sterilization, supplies, and fees calculated per case into a single, print-ready charge sheet.", g: "grid" },
+  { a: "Patient care", n: "Recall call tracker", d: "A shared tracker that turns recall lists into a working call queue with outcomes logged by the team.", g: "list" },
+  { a: "Marketing", n: "Campaign intelligence", d: "Every campaign's spend, leads, and revenue in one ledger, with AI reading the patterns and modelling what to run next.", g: "bars" },
+  { a: "Sales", n: "Live AI prompt console", d: "A live tool used on sales calls to show prospects exactly what AI says about their business today.", g: "wave" },
+];
+---
+<section class="sec ops" id={id} data-zone="gold">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="lab">Built in live operations</p>
+        <h2><span class="d">We do not test</span> <span class="s">on clients.</span></h2>
+        <p class="sub">These systems run inside busy healthcare operations every day.</p>
+      </div>
+      <div class="tabs glass" id="viewtabs" role="tablist" aria-label="View" data-rev="16">
+        <span class="lens"></span>
+        <button class="t on" data-tab="table" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>Table</button>
+        <button class="t" data-tab="cards" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2" /><rect x="14" y="3" width="7" height="7" rx="2" /><rect x="3" y="14" width="7" height="7" rx="2" /><rect x="14" y="14" width="7" height="7" rx="2" /></svg>Cards</button>
+        <button class="t" data-tab="core" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.66 5v10L12 22l-8.66-5V7z" /><circle cx="12" cy="12" r="2.5" /></svg>Core</button>
+      </div>
+    </div>
+    <div class="stage v-table" id="stage">
+      {SYS.map((s, i) => (
+        <article class="sys glass hl" data-i={i} data-flip-id={`s${i}`}>
+          <span class="g" data-flip-id={`g${i}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={GLYPH[s.g]} /></span>
+          <p class="a">{s.a}</p>
+          <h3 class="n">{s.n}</h3>
+          <p class="dd">{s.d}</p>
+          <span class="l"><i></i>Live</span>
+        </article>
+      ))}
+      <div class="coreart" aria-hidden="true"><svg id="coresvg"></svg><Mark decorative class="cm" /></div>
+      <div class="tipcard glass" id="tipcard" aria-hidden="true"><p class="lab" id="tipa"></p><p id="tipd"></p></div>
+    </div>
+  </div>
+</section>
+<script>
+  import "../lib/systems";
+</script>

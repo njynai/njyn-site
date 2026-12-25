@@ -1,0 +1,35 @@
+---
+import Mark from "./Mark.astro";
+import { EMAIL, BOOKING_URL, BOOKING_LABEL, STUDIO_URL } from "../config";
+interface Props { division: "inc" | "ai" | "studio" }
+const { division } = Astro.props;
+const DESC = { inc: "INC.", ai: "AI", studio: "STUDIO" }[division];
+const cta = {
+  inc: { href: `mailto:${EMAIL}`, label: "Contact" },
+  ai: { href: BOOKING_URL, label: BOOKING_LABEL },
+  studio: { href: STUDIO_URL, label: "Get first look" },
+}[division];
+const current = division === "inc" ? "home" : division;
+const tabs = [
+  { key: "home", href: "/", long: "Home", short: "Home", cur: "page" },
+  { key: "ai", href: "/ai", long: "NJYN AI", short: "AI", cur: "page" },
+  { key: "studio", href: "/studio", long: "NJYN Studio", short: "Studio", cur: "page" },
+  { key: "contact", href: "#contact", long: "Contact", short: "Contact", cur: "location" },
+];
+---
+<header class="nav">
+  <div class="wrap">
+    <a class="brand glass" href="/" aria-label="NJYN Inc. home">
+      <Mark decorative /><b>NJYN</b><i></i><em>{DESC}</em>
+    </a>
+    <nav class="tabs glass" id="navtabs" aria-label="Main">
+      <span class="lens"></span>
+      {tabs.map((t) => (
+        <a class:list={["t", { on: t.key === current }]} data-tab={t.key} data-current={t.cur} href={t.href} aria-current={t.key === current ? "page" : undefined}>
+          <span class="long">{t.long}</span><span class="short">{t.short}</span>
+        </a>
+      ))}
+    </nav>
+    <a class="cta" href={cta.href}>{cta.label} <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</header>
