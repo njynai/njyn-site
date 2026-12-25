@@ -258,7 +258,7 @@ kbd { font: 500 11px/1 "IBM Plex Mono", monospace; padding: 5px 7px; border-radi
 .coreart .ln { stroke: color-mix(in srgb, var(--heat) 45%, transparent); stroke-width: 1; fill: none; }
 .coreart .hx { fill: none; stroke: rgba(242,238,230,.12); stroke-width: 1; stroke-dasharray: 3 6; }
 .coreart .fl { fill: var(--heat); }
-.coreart .cm { position: absolute; left: 50%; top: 50%; width: 110px; height: auto; inset: auto; transform: translate(-50%, -50%); filter: drop-shadow(0 0 40px color-mix(in srgb, var(--heat) 40%, transparent)); }
+.coreart .cm { position: absolute; inset: auto; left: 50%; top: 50%; width: 110px; height: auto; transform: translate(-50%, -50%); filter: drop-shadow(0 0 40px color-mix(in srgb, var(--heat) 40%, transparent)); }
 .coreart .cm .m-n { fill: var(--iv); } .coreart .cm .m-roof, .coreart .cm .m-floor { fill: var(--heat); }
 .tipcard { position: absolute; z-index: 4; width: 280px; padding: 16px 18px; border-radius: 18px; pointer-events: none; opacity: 0; transform: translate(-50%, 10px); transition: opacity .25s, transform .25s; }
 .tipcard.show { opacity: 1; transform: translate(-50%, 0); }
