@@ -1,0 +1,61 @@
+---
+interface Props { variant?: "compact" | "full" }
+const { variant = "compact" } = Astro.props;
+const full = variant === "full";
+const ICON: Record<string, string> = {
+  intake: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  report: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  invoices: '<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6"/>',
+};
+const picks = [
+  { k: "intake", label: full ? "Patient intake into the EMR" : "Patient intake forms", sub: "Medical clinic", i: "Medical clinic",
+    q: "Front desk retypes new patient intake forms from paper and email into our EMR, then emails the patient their pre-appointment instructions." },
+  { k: "report", label: "The weekly sales report", sub: "Small business", i: "Small business",
+    q: "Every Monday our manager pulls sales from the POS, ad spend from three platforms, and leads from the CRM into Excel to build the weekly report." },
+  { k: "invoices", label: "Chasing unpaid invoices", sub: "Services firm", i: "Services firm",
+    q: "We chase unpaid invoices by checking QuickBooks every few days and sending reminder emails one by one." },
+];
+const uid = full ? "ff" : "fc";
+---
+<div class="cmd finder" data-variant={variant}>
+  <div class="bar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+    <label class="vh" for={`${uid}-task`}>Describe a task your team does by hand</label>
+    {full ? (
+      <textarea id={`${uid}-task`} class="task" rows="1" maxlength="600" autocomplete="off" placeholder="Describe a task your team does by hand"></textarea>
+    ) : (
+      <input id={`${uid}-task`} class="task" type="text" maxlength="600" autocomplete="off" enterkeyhint="go" placeholder="Describe a manual task" />
+    )}
+    <kbd>Ctrl K</kbd>
+    <button class="x" type="button" aria-label="Clear">&times;</button>
+  </div>
+  {full && (
+    <div class="opts">
+      <label class="vh" for={`${uid}-ind`}>Industry or team (optional)</label>
+      <input id={`${uid}-ind`} class="ind" type="text" maxlength="80" autocomplete="off" placeholder="Industry or team (optional)" />
+      <button class="cta runb" type="button">Find the automation <span aria-hidden="true">&rarr;</span></button>
+    </div>
+  )}
+  <div class="fbody">
+    <ul class="list">
+      {picks.map((p, n) => (
+        <li>
+          <button type="button" data-k={p.k} data-q={p.q} data-i={p.i}>
+            <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICON[p.k]} /></span>
+            <span class="t2">{p.label}<small>{p.sub}</small></span>
+            <span class="keys" aria-hidden="true"><kbd>{n + 1}</kbd></span>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <p class="note status" role="status">{full ? "Pick one to run it live, or describe your own." : "Pick an example, or type your own task and press Enter."}</p>
+    <div class="think" hidden>
+      <ol><li><i></i>Reading the task</li><li><i></i>Mapping the steps</li><li><i></i>Choosing the tools</li><li><i></i>Estimating the hours</li></ol>
+      <div class="shim"></div>
+    </div>
+    <div class="out" aria-live="polite" hidden></div>
+  </div>
+</div>
+<script>
+  import "../lib/finder";
+</script>

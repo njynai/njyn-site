@@ -1,0 +1,15 @@
+---
+import { EMAIL } from "../config";
+const year = new Date().getFullYear();
+---
+<footer>
+  <div class="wrap">
+    <span>&copy; {year} NJYN Inc. · Toronto</span>
+    <nav aria-label="Footer">
+      <a href="/ai">NJYN AI</a>
+      <a href="/studio">NJYN Studio</a>
+      <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      <a href="https://jasontrinh.com" rel="noopener">jasontrinh.com</a>
+    </nav>
+  </div>
+</footer>

@@ -1,0 +1,11 @@
+---
+import Mark from "./Mark.astro";
+interface Props { label?: string; tip?: string }
+const { label = "Replay the NJYN boot with sound", tip = "Tap to replay the boot, sound on" } = Astro.props;
+---
+<button class="core" id="core" type="button" aria-label={label}>
+  <span class="halo"></span>
+  <svg class="ring" viewBox="-130 -140 260 280" aria-hidden="true"><polygon points="0,-128 110.9,-64 110.9,64 0,128 -110.9,64 -110.9,-64" /></svg>
+  <Mark decorative class="mk" />
+  <span class="tip" aria-hidden="true">{tip}</span>
+</button>
